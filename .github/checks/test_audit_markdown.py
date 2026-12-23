@@ -10,8 +10,8 @@ import unittest
 from pathlib import Path
 
 
-SKILL_ROOT = Path(__file__).resolve().parents[1]
-SCRIPT_PATH = SKILL_ROOT / "scripts" / "audit_markdown.py"
+ROOT = Path(__file__).resolve().parents[2]
+SCRIPT_PATH = Path(__file__).with_name("audit_markdown.py")
 SPEC = importlib.util.spec_from_file_location("waveshare_audit_markdown", SCRIPT_PATH)
 assert SPEC and SPEC.loader
 audit_markdown = importlib.util.module_from_spec(SPEC)
@@ -27,7 +27,7 @@ EN_HOME = """<div align="center">
     <a href="https://example.invalid/releases"><img alt="Latest Release" src="https://example.invalid/release.svg"></a>
     <a href="LICENSE"><img alt="License" src="https://example.invalid/license.svg"></a>
   </p>
-  <p><a href="README_ZH.md">简体中文</a> · <a href="https://example.invalid/product">🌐 Product Page</a> · <a href="docs/guide.md">📚 Documentation</a> · <a href="https://example.invalid/releases">📦 Firmware</a> · <a href="docs/guide.md">🚀 Quick Start</a> · <a href="examples/esp-idf/">🧩 ESP-IDF</a> · <a href="examples/arduino/">🔧 Arduino</a></p>
+  <p><a href="README_ZH.md">简体中文</a> · <a href="https://example.invalid/product">🛒 Product Page</a> · <a href="docs/guide.md">📖 Documentation</a> · <a href="https://example.invalid/releases">📦 Firmware</a> · <a href="docs/guide.md">🚀 Quick Start</a> · <a href="examples/esp-idf/">🧩 ESP-IDF</a> · <a href="examples/arduino/">🔧 Arduino</a></p>
   <img src="assets/hero.png" alt="Demo Board" width="500">
 </div>
 
@@ -48,7 +48,7 @@ ZH_HOME = """<div align="center">
     <a href="https://example.invalid/releases"><img alt="最新版本" src="https://example.invalid/release.svg"></a>
     <a href="LICENSE"><img alt="许可证" src="https://example.invalid/license.svg"></a>
   </p>
-  <p><a href="README.md">English</a> · <a href="https://zh.example.invalid/product">🌐 产品页面</a> · <a href="docs/guide_ZH.md">📚 产品文档</a> · <a href="https://example.invalid/releases">📦 固件</a> · <a href="docs/guide_ZH.md">🚀 快速开始</a> · <a href="examples/esp-idf/">🧩 ESP-IDF</a> · <a href="examples/arduino/">🔧 Arduino</a></p>
+  <p><a href="README.md">English</a> · <a href="https://zh.example.invalid/product">🛒 产品页面</a> · <a href="docs/guide_ZH.md">📖 产品文档</a> · <a href="https://example.invalid/releases">📦 固件</a> · <a href="docs/guide_ZH.md">🚀 快速开始</a> · <a href="examples/esp-idf/">🧩 ESP-IDF</a> · <a href="examples/arduino/">🔧 Arduino</a></p>
   <img src="assets/hero.png" alt="Demo Board" width="500">
 </div>
 
@@ -188,22 +188,22 @@ class MarkdownAuditTests(unittest.TestCase):
         self.assertIn("BILINGUAL_LINK_MISSING", self.codes(report))
 
     def test_workflow_markdown_audits_are_strict(self) -> None:
-        workflow = (SKILL_ROOT / ".github" / "workflows" / "examples.yml").read_text(encoding="utf-8")
+        workflow = (ROOT / ".github" / "workflows" / "build.yml").read_text(encoding="utf-8")
         base_scope = workflow.split(
             "      - name: Audit Markdown in the pull-request base scope\n", 1
         )[1].split("      - name: Audit the complete repository scope\n", 1)[0]
         complete_scope = workflow.split(
             "      - name: Audit the complete repository scope\n", 1
-        )[1].split("\n\n  discover-esp-idf:", 1)[0]
+        )[1].split("\n\n  build:", 1)[0]
 
         self.assertIn(
-            'python3 scripts/audit_markdown.py . --base "${{ github.event.pull_request.base.sha }}"\n'
-            "          --strict --config config/markdown-audit-config.json",
+            'python3 .github/checks/audit_markdown.py . --base "${{ github.event.pull_request.base.sha }}"\n'
+            "          --strict --config build/ci-template/defaults/markdown-audit.json",
             base_scope,
         )
         self.assertIn(
-            "python3 scripts/audit_markdown.py . --all\n"
-            "          --strict --config config/markdown-audit-config.json",
+            "python3 .github/checks/audit_markdown.py . --all\n"
+            "          --strict --config build/ci-template/defaults/markdown-audit.json",
             complete_scope,
         )
 
@@ -288,7 +288,7 @@ class MarkdownAuditTests(unittest.TestCase):
         self.write(
             "README.md",
             EN_HOME.replace("<h1>Demo Board</h1>", "<h1>🚀 Demo Board</h1>")
-            .replace("🌐 Product Page", "Product Page")
+            .replace("🛒 Product Page", "Product Page")
             .replace("### ESP-IDF", "### 🧩 ESP-IDF"),
         )
         self.write("README_ZH.md", ZH_HOME.replace("## ✨ 概述", "## 📚 概述"))
@@ -990,31 +990,6 @@ class MarkdownAuditTests(unittest.TestCase):
         with self.assertRaises(audit_markdown.AuditError) as context:
             audit_markdown.changes_from_worktree(Path(isolated.name))
         self.assertIn("git rev-parse", str(context.exception))
-
-    def test_bundled_config_template_is_neutral_and_exposes_generic_settings(self) -> None:
-        path = SKILL_ROOT / "assets" / "markdown-audit-config.json"
-        raw = json.loads(path.read_text(encoding="utf-8"))
-        for key in (
-            "classification_rules",
-            "exclude_patterns",
-            "pair_exempt_patterns",
-            "language_link_exempt_patterns",
-            "relative_link_ignore_patterns",
-            "docs_only_allowed_patterns",
-            "sensitive_allow_regexes",
-            "bilingual_pairs",
-            "bilingual_directory_mappings",
-            "homepage_h3_emoji_allow_patterns",
-        ):
-            self.assertEqual([], raw[key], key)
-        self.assertEqual("auto", raw["homepage_pairs"][0]["profile"])
-        config = audit_markdown.load_config(path)
-        self.assertEqual("unknown", audit_markdown.classify("deps/pkg/README.md", config))
-        self.assertEqual(
-            "first_party_wrapper",
-            audit_markdown.classify("wrappers/board/README.md", config),
-        )
-
 
 if __name__ == "__main__":
     unittest.main()
