@@ -63,7 +63,7 @@ jobs:
           else
             SELECTOR="all"
           fi
-          python3 scripts/discover_examples.py --surface esp-idf --selector "$SELECTOR" --base-ref "$BASE_REF" --head-ref "${{ github.sha }}" --idf-versions v5.5.5,v6.0.2 --github-output "$GITHUB_OUTPUT"
+          python3 scripts/discover_examples.py --surface esp-idf --selector "$SELECTOR" --base-ref "$BASE_REF" --head-ref "${{ github.sha }}" --idf-versions v6.1.1 --github-output "$GITHUB_OUTPUT"
 
   discover-arduino:
     needs: lightweight

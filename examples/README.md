@@ -18,7 +18,7 @@ because the BSP detects V1 or V2 automatically.
 | esp-idf/04_QMI8658 | QMI8658 IMU |
 | esp-idf/05_LVGL_WITH_RAM | LVGL music demo in internal RAM |
 
-All seven projects are included in ESP-IDF v5.5.5 and v6.0.2 CI.
+All seven projects are included in ESP-IDF v6.1.1 CI.
 
 ## Arduino V1
 

@@ -16,7 +16,7 @@
 | esp-idf/04_QMI8658 | QMI8658 IMU |
 | esp-idf/05_LVGL_WITH_RAM | 内部 RAM 中的 LVGL 音乐演示 |
 
-全部 7 个工程均在 ESP-IDF v5.5.5 与 v6.0.2 CI 中验证。
+全部 7 个工程均在 ESP-IDF v6.1.1 CI 中验证。
 
 ## Arduino
 

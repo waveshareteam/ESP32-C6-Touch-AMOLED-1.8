@@ -10,12 +10,11 @@ run only after that gate and only for selected examples.
 
 | Surface | Version | First-party projects | Build jobs |
 | --- | --- | ---: | ---: |
-| ESP-IDF | v5.5.5 | 7 | 7 |
-| ESP-IDF | v6.0.2 | 7 | 7 |
+| ESP-IDF | v6.1.1 | 7 | 7 |
 | Arduino V1 | 3.3.11 | 14 | 14 |
 | Arduino V2 | 3.3.11 | 9 | 9 |
 
-A full `all`, tag, or workflow-dispatch run schedules 37 firmware builds.
+A full `all`, tag, or workflow-dispatch run schedules 30 firmware builds.
 
 ESP-IDF uses target esp32c6. Arduino uses:
 

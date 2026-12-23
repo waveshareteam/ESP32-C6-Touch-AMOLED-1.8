@@ -25,11 +25,11 @@ class DiscoveryRoutingTests(unittest.TestCase):
         self.assertEqual(23, len(discovery.all_examples("arduino")))
         class Args:
             surface = "esp-idf"
-            idf_versions = "v5.5.5,v6.0.2"
+            idf_versions = "v6.1.1"
             arduino_core = "3.3.11"
             fqbn = "test"
-        self.assertEqual(14, len(discovery.build_matrix(Args(), discovery.all_examples("esp-idf"))["include"]))
-        self.assertEqual(37, 14 + len(discovery.all_examples("arduino")))
+        self.assertEqual(7, len(discovery.build_matrix(Args(), discovery.all_examples("esp-idf"))["include"]))
+        self.assertEqual(30, 7 + len(discovery.all_examples("arduino")))
 
     def test_relative_component_override_paths_exist(self) -> None:
         """Every relative Component Manager override stays within this checkout."""
@@ -162,11 +162,11 @@ class DiscoveryRoutingTests(unittest.TestCase):
             result = subprocess.run([
                 sys.executable, "scripts/discover_examples.py", "--surface", "esp-idf",
                 "--selector", "all", "--base-ref", "", "--head-ref", "HEAD",
-                "--idf-versions", "v5.5.5,v6.0.2", "--github-output", str(output),
+                "--idf-versions", "v6.1.1", "--github-output", str(output),
             ], cwd=ROOT, check=True, text=True, capture_output=True)
-            self.assertEqual(14, len(json.loads(result.stdout)["matrix"]["include"]))
+            self.assertEqual(7, len(json.loads(result.stdout)["matrix"]["include"]))
             self.assertIn("matrix={\"include\":", output.read_text(encoding="utf-8"))
-            self.assertIn("count=14", output.read_text(encoding="utf-8"))
+            self.assertIn("count=7", output.read_text(encoding="utf-8"))
             self.assertIn("scope={\"firmware_touched\":false", output.read_text(encoding="utf-8"))
 
     def test_pr_empty_selector_changed_files_routes_docs_and_source(self) -> None:
@@ -177,14 +177,14 @@ class DiscoveryRoutingTests(unittest.TestCase):
             command = [
                 sys.executable, "scripts/discover_examples.py", "--surface", "esp-idf",
                 "--selector", "", "--base-ref", "base", "--head-ref", "head",
-                "--changed-files", str(changed), "--idf-versions", "v5.5.5,v6.0.2",
+                "--changed-files", str(changed), "--idf-versions", "v6.1.1",
                 "--github-output", str(output),
             ]
             docs = subprocess.run(command, cwd=ROOT, check=True, text=True, capture_output=True)
             self.assertEqual(0, len(json.loads(docs.stdout)["matrix"]["include"]))
             changed.write_text("examples/esp-idf/04_QMI8658/main/main.c\n", encoding="utf-8")
             source = subprocess.run(command, cwd=ROOT, check=True, text=True, capture_output=True)
-            self.assertEqual(2, len(json.loads(source.stdout)["matrix"]["include"]))
+            self.assertEqual(1, len(json.loads(source.stdout)["matrix"]["include"]))
 
 
 if __name__ == "__main__":

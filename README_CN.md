@@ -96,13 +96,12 @@ Arduino V1 有 14 个第一方示例，V2 有 9 个第一方示例。完整清�
 
 | 开发框架 | 版本 | 固件构建数 |
 | --- | --- | ---: |
-| ESP-IDF | <code>v5.5.5</code> | 7 |
-| ESP-IDF | <code>v6.0.2</code> | 7 |
+| ESP-IDF | <code>v6.1.1</code> | 7 |
 | Arduino-ESP32 V1 | <code>3.3.11</code> | 14 |
 | Arduino-ESP32 V2 | <code>3.3.11</code> | 9 |
 
 [Build Examples 工作流](https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-1.8/actions/workflows/examples.yml)
-在完整 <code>all</code> 或 tag 矩阵中运行 2 个示例发现任务和 37 个固件构建任务。
+在完整 <code>all</code> 或 tag 矩阵中运行 2 个示例发现任务和 30 个固件构建任务。
 ESP-IDF 目标为 <code>esp32c6</code>；Arduino 使用
 <code>esp32:esp32:esp32c6:FlashSize=16M,PartitionScheme=app3M_fat9M_16MB</code>。
 每个成功构建都会上传可刷写固件包。发现规则和产物说明见[持续集成](docs/CI_ZH.md)。
@@ -116,7 +115,7 @@ waveshare/esp32_c6_touch_amoled_1_8:
   version: "^1.0.0"
 ~~~
 
-CI 覆盖 ESP-IDF v5.5.5 和 v6.0.2。注册表 1.x 范围用于非破坏性 BSP 更新；
+CI 覆盖 ESP-IDF v6.1.1。注册表 1.x 范围用于非破坏性 BSP 更新；
 不表示它与归档文件或旧 Git 提交字节等价。
 
 ## 📦 固件产物

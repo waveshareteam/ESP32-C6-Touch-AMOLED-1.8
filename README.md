@@ -103,13 +103,12 @@ CI. See [examples/README.md](examples/README.md) for the complete index.
 
 | Surface | Version | Firmware builds |
 | --- | --- | ---: |
-| ESP-IDF | <code>v5.5.5</code> | 7 |
-| ESP-IDF | <code>v6.0.2</code> | 7 |
+| ESP-IDF | <code>v6.1.1</code> | 7 |
 | Arduino-ESP32 V1 | <code>3.3.11</code> | 14 |
 | Arduino-ESP32 V2 | <code>3.3.11</code> | 9 |
 
 The [Build Examples workflow](https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-1.8/actions/workflows/examples.yml)
-runs two discovery jobs and 37 firmware builds for a full <code>all</code> or
+runs two discovery jobs and 30 firmware builds for a full <code>all</code> or
 tag matrix. ESP-IDF targets <code>esp32c6</code>; Arduino uses
 <code>esp32:esp32:esp32c6:FlashSize=16M,PartitionScheme=app3M_fat9M_16MB</code>.
 Every successful build uploads a flashable firmware package. See
@@ -124,7 +123,7 @@ waveshare/esp32_c6_touch_amoled_1_8:
   version: "^1.0.0"
 ~~~
 
-CI covers ESP-IDF v5.5.5 and v6.0.2. The registry 1.x range is intended for
+CI covers ESP-IDF v6.1.1. The registry 1.x range is intended for
 non-breaking BSP updates; it does not claim byte equivalence with an archive or
 earlier Git commit.
 

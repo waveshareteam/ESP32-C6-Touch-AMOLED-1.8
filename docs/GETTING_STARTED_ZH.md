@@ -10,7 +10,7 @@ Arduino 请打开对应的 `examples/arduino` 或 `examples/arduino-v2` 草图�
 
 ## ESP-IDF
 
-CI 支持 ESP-IDF v5.5.5 与 v6.0.2，目标为 `esp32c6`。先运行 `00_board_check`，再运行 `00_bsp_quickstart`。工程从 Component Registry 解析 `waveshare/esp32_c6_touch_amoled_1_8` 的 `^1.0.0`；1.x 用于非破坏性 BSP 更新。
+CI 支持 ESP-IDF v6.1.1，目标为 `esp32c6`。先运行 `00_board_check`，再运行 `00_bsp_quickstart`。工程从 Component Registry 解析 `waveshare/esp32_c6_touch_amoled_1_8` 的 `^1.0.0`；1.x 用于非破坏性 BSP 更新。
 
 ## Arduino
 

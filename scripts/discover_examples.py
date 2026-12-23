@@ -246,7 +246,7 @@ def main() -> int:
     parser.add_argument("--base-ref")
     parser.add_argument("--head-ref", default="HEAD")
     parser.add_argument("--changed-files")
-    parser.add_argument("--idf-versions", default="v5.5.5,v6.0.2")
+    parser.add_argument("--idf-versions", default="v6.1.1")
     parser.add_argument("--arduino-core", default="3.3.11")
     parser.add_argument("--fqbn", default="esp32:esp32:esp32c6:FlashSize=16M,PartitionScheme=app3M_fat9M_16MB")
     parser.add_argument("--github-output", default=os.environ.get("GITHUB_OUTPUT", ""))

@@ -13,7 +13,7 @@ touch address 0x15 first for V2 and 0x38 for V1.
 
 ## ESP-IDF
 
-Supported CI versions are v5.5.5 and v6.0.2 with target esp32c6.
+Supported CI versions are v6.1.1 with target esp32c6.
 
 ~~~bash
 cd examples/esp-idf/00_board_check
@@ -24,7 +24,7 @@ idf.py -p PORT flash monitor
 
 Run 00_bsp_quickstart next to check the detected display and touch path. The
 project manifest resolves `waveshare/esp32_c6_touch_amoled_1_8` from the
-Component Registry with `^1.0.0`. CI covers ESP-IDF v5.5.5 and v6.0.2; the
+Component Registry with `^1.0.0`. CI covers ESP-IDF v6.1.1; the
 1.x range is intended for non-breaking BSP updates.
 
 ## Arduino
