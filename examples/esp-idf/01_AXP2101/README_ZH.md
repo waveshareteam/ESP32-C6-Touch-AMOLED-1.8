@@ -1,11 +1,27 @@
-# AXP2101 电源管理
+# 01_AXP2101
 
-[English](README.md)
+[English](README.md) | [简体中文](README_ZH.md)
 
-此诊断工程包含用于低层 PMU 初始化的本地上游 XPowersLib 端口；该端口保留上游 MIT 许可证声明。
+## 功能
 
-## 使用方法
+使用工程内的 [XPowersLib](https://github.com/lewisxhe/XPowersLib) 移植版设置 AXP2101 各路电源和充电参数。
 
-配置并编译前将目标设置为 `esp32c6`。在 `XPowers Configuration` 中选择 PMU 类型；SCL 默认为 GPIO 7，SDA 默认为 GPIO 8，开发板未连接 PMU 中断。
+## 硬件需求
 
-运行 `idf.py -p PORT flash monitor` 进行编译、烧录和监视。完整 ESP-IDF 设置步骤见 Espressif 入门文档。
+ESP32-C6-Touch-AMOLED-1.8 V1 / V2 开发板和 USB 数据线。 运行前请断开外部负载。
+
+## 怎么运行
+
+激活 ESP-IDF v6.1.1 环境，在本示例目录中运行以下命令。
+
+```bash
+idf.py set-target esp32c6 build flash monitor
+```
+
+## 预期现象
+
+串口列出各路电源的开关状态与电压，随后输出电池和 USB 供电状态。
+
+## 常见问题
+
+本示例会改变输出电压。请在 `idf.py menuconfig` 的 **XPowersLib Configuration** 中保留 AXP2101 默认设置，包括禁用的中断引脚（`-1`）。
