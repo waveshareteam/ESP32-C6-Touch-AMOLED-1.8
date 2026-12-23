@@ -18,4 +18,4 @@
 
 ## 举报
 
-普通项目问题请使用仓库 issue，并参阅 [支持说明](SUPPORT_ZH.md)。疑似安全漏洞请遵循 [安全策略](SECURITY_ZH.md)。
+普通项目问题请使用仓库 issue，并参阅 [支持说明](https://github.com/waveshareteam/.github/blob/main/SUPPORT.md)。疑似安全漏洞请遵循 [安全策略](https://github.com/waveshareteam/.github/blob/main/SECURITY.md)。

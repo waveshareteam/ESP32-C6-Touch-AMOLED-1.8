@@ -6,7 +6,7 @@
 
 ## 受管 ESP-IDF 组件
 
-多数 ESP-IDF 示例使用 Component Manager 解析的 `waveshare/esp32_c6_touch_amoled_1_8`、`waveshare/pcf85063a` 和 `waveshare/qmi8658`。精确版本在各示例的 `main/idf_component.yml` 中声明。
+多数 ESP-IDF 示例使用 Component Manager 解析的 `waveshare/esp32_c6_touch_amoled_1_8`、`waveshare/pcf85063a` 和 `waveshare/qmi8658`。版本约束在各示例的 `main/idf_component.yml` 中声明。
 
 ## 捆绑库
 
@@ -14,4 +14,4 @@ Arduino 示例树含 LVGL、Adafruit BusIO、SensorLib、GFX Library for Arduino
 
 ## 固件二进制
 
-`Firmware/` 中的文件是本板预编译工厂固件，请参阅 [固件说明](Firmware/README_ZH.md)。
+`firmware/` 中的文件是本板预编译工厂固件，请参阅 [固件说明](../firmware/README_ZH.md)。

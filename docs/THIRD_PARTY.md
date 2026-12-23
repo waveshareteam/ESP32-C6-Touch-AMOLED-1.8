@@ -12,17 +12,17 @@ Most ESP-IDF examples use components resolved by the ESP-IDF Component Manager, 
 - `waveshare/pcf85063a`
 - `waveshare/qmi8658`
 
-The exact versions are declared in each example's `main/idf_component.yml` and resolved during build.
+Version requirements are declared in each example's `main/idf_component.yml` and resolved during the build.
 
 ## Bundled Libraries
 
-The Arduino example trees include bundled libraries such as LVGL, Adafruit BusIO, SensorLib, GFX Library for Arduino, and board-specific helper libraries. These libraries keep their upstream licenses in their own directories.
+Both Arduino revisions share bundled libraries such as LVGL, Adafruit BusIO, SensorLib, GFX Library for Arduino, and board-specific helper libraries. These libraries keep their upstream licenses in their own directories.
 
 The `examples/esp-idf/01_AXP2101` diagnostic includes a local XPowersLib port for low-level PMU bring-up. XPowersLib files retain their upstream MIT license notices.
 
 ## Firmware Binaries
 
-Files under `Firmware/` are prebuilt factory firmware images for this board. See [Firmware/README.md](Firmware/README.md) for usage notes.
+Files under `firmware/` are prebuilt factory firmware images for this board. See [firmware/README.md](../firmware/README.md) for usage notes.
 
 ## License Summary
 
