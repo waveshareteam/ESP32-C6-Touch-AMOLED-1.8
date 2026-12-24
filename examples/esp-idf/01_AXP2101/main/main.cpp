@@ -8,13 +8,11 @@
 #include "sdkconfig.h"
 #include "freertos/queue.h"
 #include "driver/i2c_master.h"
+#include "esp_board_periph.h"
 
 #define PMU_INPUT_PIN (gpio_num_t) CONFIG_PMU_INTERRUPT_PIN /*!< axp power chip interrupt Pin*/
 
-#define I2C_MASTER_NUM (i2c_port_t) CONFIG_I2C_MASTER_PORT_NUM
 #define I2C_MASTER_FREQ_HZ CONFIG_I2C_MASTER_FREQUENCY /*!< I2C master clock frequency */
-#define I2C_MASTER_SDA_IO (gpio_num_t) CONFIG_PMU_I2C_SDA
-#define I2C_MASTER_SCL_IO (gpio_num_t) CONFIG_PMU_I2C_SCL
 
 #define I2C_MASTER_TIMEOUT_MS 1000
 
@@ -34,26 +32,25 @@ static i2c_master_dev_handle_t pmu_i2c_dev = NULL;
 static uint8_t pmu_i2c_dev_addr = 0;
 
 extern esp_err_t pmu_init();
-extern esp_err_t i2c_init(void);
 extern void pmu_isr_handler();
 
 static void pmu_hander_task(void *);
 static QueueHandle_t gpio_evt_queue = NULL;
 
+#if CONFIG_PMU_INTERRUPT_PIN >= 0
 static void IRAM_ATTR pmu_irq_handler(void *arg)
 {
     uint32_t gpio_num = (uint32_t)arg;
     xQueueSendFromISR(gpio_evt_queue, &gpio_num, NULL);
 }
+#endif
 
 static void irq_init()
 {
-    if ((int)PMU_INPUT_PIN < 0) {
-        ESP_LOGI(TAG, "PMU interrupt pin is disabled");
-        return;
-    }
-
-    gpio_config_t io_conf;
+#if CONFIG_PMU_INTERRUPT_PIN < 0
+    ESP_LOGI(TAG, "PMU interrupt pin is disabled");
+#else
+    gpio_config_t io_conf = {};
     io_conf.intr_type = GPIO_INTR_NEGEDGE;
     io_conf.mode = GPIO_MODE_INPUT;
     io_conf.pin_bit_mask = 1ULL << PMU_INPUT_PIN;
@@ -65,6 +62,7 @@ static void irq_init()
     gpio_install_isr_service(0);
     // hook isr handler for specific gpio pin
     gpio_isr_handler_add(PMU_INPUT_PIN, pmu_irq_handler, (void *)PMU_INPUT_PIN);
+#endif
 }
 
 static esp_err_t get_pmu_i2c_device(uint8_t devAddr, i2c_master_dev_handle_t *dev)
@@ -147,21 +145,6 @@ int pmu_register_write_byte(uint8_t devAddr, uint8_t regAddr, uint8_t *data, uin
     return ret == ESP_OK ? 0 : -1;
 }
 
-/**
- * @brief i2c master initialization
- */
-esp_err_t i2c_init(void)
-{
-    i2c_master_bus_config_t i2c_conf = {};
-    i2c_conf.i2c_port = I2C_MASTER_NUM;
-    i2c_conf.sda_io_num = I2C_MASTER_SDA_IO;
-    i2c_conf.scl_io_num = I2C_MASTER_SCL_IO;
-    i2c_conf.clk_source = I2C_CLK_SRC_DEFAULT;
-    i2c_conf.glitch_ignore_cnt = 7;
-    i2c_conf.flags.enable_internal_pullup = true;
-    return i2c_new_master_bus(&i2c_conf, &pmu_i2c_bus);
-}
-
 extern "C" void app_main(void)
 {
 
@@ -171,7 +154,7 @@ extern "C" void app_main(void)
     // Register PMU interrupt pins
     irq_init();
 
-    ESP_ERROR_CHECK(i2c_init());
+    ESP_ERROR_CHECK(esp_board_periph_ref_handle("i2c_master", (void **)&pmu_i2c_bus));
 
     ESP_LOGI(TAG, "I2C initialized successfully");
 

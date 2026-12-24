@@ -1,203 +1,112 @@
 <div align="center">
   <h1>ESP32-C6-Touch-AMOLED-1.8</h1>
-  <p><strong>ESP32-C6 1.8-inch 368 x 448 QSPI AMOLED touch development board</strong></p>
+  <p><strong>ESP32-C6 development board with a 1.8-inch 368 × 448 QSPI AMOLED touchscreen</strong></p>
+  <p><strong>English</strong> | <a href="README_ZH.md">简体中文</a></p>
   <p>
-    <a href="https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-1.8/actions/workflows/examples.yml"><img alt="Build Examples" src="https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-1.8/actions/workflows/examples.yml/badge.svg"></a>
+    <a href="https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-1.8/actions/workflows/build.yml"><img alt="Build" src="https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-1.8/actions/workflows/build.yml/badge.svg"></a>
+    <a href="https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-1.8/releases"><img alt="Latest Release" src="https://img.shields.io/github/v/release/waveshareteam/ESP32-C6-Touch-AMOLED-1.8"></a>
     <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/waveshareteam/ESP32-C6-Touch-AMOLED-1.8"></a>
   </p>
   <p>
-    <a href="README_CN.md">简体中文</a> ·
-    <a href="https://www.waveshare.com/esp32-c6-touch-amoled-1.8.htm">🌐 Product Page</a> ·
-    <a href="https://docs.waveshare.com/ESP32-C6-Touch-AMOLED-1.8">📚 Product Documentation</a> ·
-    <a href="https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-1.8/releases">📦 GitHub Releases</a> ·
-    <a href="https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-1.8/actions/workflows/examples.yml">📦 CI Firmware Artifacts</a> ·
-    <a href="examples/esp-idf/">🧩 ESP-IDF Examples</a> ·
-    <a href="examples/arduino/">🔧 Arduino V1</a> ·
-    <a href="examples/arduino-v2/">🔧 Arduino V2</a> ·
-    <a href="docs/">📚 Repository Documentation</a>
+    <a href="https://www.waveshare.com/esp32-c6-touch-amoled-1.8.htm">🛒 Product</a> &middot;
+    <a href="https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-1.8/actions/workflows/build.yml">📦 Firmware</a> &middot;
+    <a href="examples/esp-idf/">🧩 ESP-IDF</a> &middot;
+    <a href="examples/arduino/examples/">🔧 Arduino</a> &middot;
+    <a href="https://docs.waveshare.com/ESP32-C6-Touch-AMOLED-1.8/">📖 Documentation</a>
   </p>
-  <img src="assets/ESP32-C6-Touch-AMOLED-1.8.jpg" alt="Waveshare ESP32-C6-Touch-AMOLED-1.8 product image" width="520">
+  <p><img src="docs/images/ESP32-C6-Touch-AMOLED-1.8.jpg" alt="ESP32-C6-Touch-AMOLED-1.8 development board" width="500"></p>
 </div>
 
 ---
 
 ## ✨ Overview
 
-This repository provides first-party ESP-IDF projects, separate Arduino V1
-and V2 example sets, source-built firmware packages, factory recovery images,
-and development documentation for the Waveshare ESP32-C6-Touch-AMOLED-1.8.
+Use this board to build touch interfaces and experiment with motion sensing and audio. Start with [00_board_check](examples/esp-idf/00_board_check/) to identify the board revision in the serial log before choosing an Arduino sketch.
 
-The board combines an ESP32-C6 with a 1.8-inch QSPI AMOLED display,
-capacitive touch, 16 MB Flash, power management, RTC, IMU, audio, and microSD.
-The board has no PSRAM.
-
-## 🖥️ Hardware Revisions
-
-| Revision | Display | Touch | Arduino examples |
-| --- | --- | --- | --- |
-| V1 | SH8601 | FT3168 / FT6146 | [examples/arduino](examples/arduino/) |
-| V2 | CO5300 | CST820 | [examples/arduino-v2](examples/arduino-v2/) |
-
-Both revisions use the same board-level pins. Arduino keeps separate example
-sets because each sketch instantiates its display and touch drivers directly.
-ESP-IDF examples use the managed waveshare/esp32_c6_touch_amoled_1_8 BSP,
-which detects the touch controller and selects the matching display and touch
-drivers automatically.
-
-> [!IMPORTANT]
-> The physical touch controller on V2 boards is CST820. The software names
-> <code>Arduino_CST816x</code> and <code>esp_lcd_touch_cst816s</code> are
-> retained because those drivers are compatible with CST820; they are not the
-> onboard controller model.
-
-## 🖥️ Hardware Overview
-
-| Feature | Device / interface |
+| Feature | Device or interface |
 | --- | --- |
-| MCU | ESP32-C6, single-core 32-bit RISC-V up to 160 MHz (target esp32c6) |
-| Wireless | 2.4 GHz Wi-Fi 6, Bluetooth 5 LE, and IEEE 802.15.4 (Zigbee 3.0 / Thread) |
+| MCU | ESP32-C6, single-core RISC-V up to 160 MHz |
+| Wireless | 2.4 GHz Wi-Fi 6, Bluetooth LE, IEEE 802.15.4 |
 | Memory | 16 MB Flash, no PSRAM |
-| Display | 1.8-inch 368 x 448 QSPI AMOLED |
-| V1 display / touch | SH8601 with FT3168 / FT6146 |
-| V2 display / touch | CO5300 with CST820 |
-| Power management | AXP2101 |
-| Real-time clock | PCF85063A |
+| Screen | 1.8-inch 368 × 448 QSPI AMOLED with I²C capacitive touch |
+| V1 display and touch | SH8601 with FT3168 or FT6146 |
+| V2 display and touch | CO5300 with CST820 |
+| Power and clock | AXP2101 and PCF85063A |
 | Motion sensor | QMI8658 six-axis IMU |
-| Audio | ES8311 codec, microphone input, speaker output |
-| Storage | microSD over SPI |
-| Schematics | [Schematic](Schematic/) |
+| Audio and storage | ES8311, microphone, speaker connector and SPI microSD |
+| Board support | Managed component `waveshare/waveshare_boards@0.4.1` |
 
-## 🚀 Quick Start
+## 📦 Quick Start
 
-1. Identify the board revision in the table above. If it is unknown, run
-   [00_board_check](examples/esp-idf/00_board_check/) to let the BSP report it.
-2. For ESP-IDF, start with
-   [00_bsp_quickstart](examples/esp-idf/00_bsp_quickstart/); the same BSP-based
-   projects support V1 and V2.
-3. For Arduino, use [examples/arduino](examples/arduino/) for V1 or
-   [examples/arduino-v2](examples/arduino-v2/) for V2.
-4. To flash without building locally, download the matching package from a
-   successful [Build Examples run](https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-1.8/actions/workflows/examples.yml).
+1. Download the example artifact from a successful [Build run](https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-1.8/actions/workflows/build.yml). For Arduino, match V1 or V2 in the package name to your board.
+2. Extract the download and its `*-combined.zip` archive. Install esptool with `python -m pip install esptool`.
+3. Connect the board with a USB data cable and open a terminal in the folder containing the flash scripts.
+4. Replace `PORT` with the board’s serial port and run `flash_combined.bat PORT` on Windows or `./flash_combined.sh PORT` on Linux.
+5. Reset the board if it does not restart automatically.
 
-See [Getting Started](docs/GETTING_STARTED.md) for toolchain and flashing details.
+To restore the factory demo, download the file with `FactoryOnly` in its name from the [`firmware` folder](firmware/) and follow the instructions there.
 
 ## 🧪 Examples
 
-ESP-IDF projects are under [examples/esp-idf](examples/esp-idf/):
+### ESP-IDF
 
-| Example | Purpose |
+V1 and V2 use the same [board definition](https://github.com/waveshareteam/waveshare_boards/blob/v0.4.1/docs/BOARDS.md). Select `esp32_c6_touch_amoled_1_8` in each project with `idf.py bmgr -b esp32_c6_touch_amoled_1_8`. The board package probes 0x15 (CO5300 and CST820) first, then 0x38 (SH8601 and FT5x06). Only the three graphical examples use LVGL 9.
+
+**microSD and display on SPI2.** For either display revision, the ESP-IDF examples support only GPIO0/1/2 for SCK/MOSI/MISO, GPIO5 for LCD CS and GPIO6 for SD CS. Slots wired to GPIO11/10/18 are incompatible. Check the slot wiring separately, since the touch address only identifies the screen and touch controller.
+
+The display examples start without a card by default. To use both devices, enable `EXAMPLE_MOUNT_SD` in **AMOLED example** with `idf.py menuconfig` after `idf.py set-target esp32c6`, then build and insert the card before powering up. The example mounts `fs_sdcard` at `/sdcard` before opening `display_lcd`. A mount failure stops startup without formatting the card.
+
+| Example | Function |
 | --- | --- |
-| [00_board_check](examples/esp-idf/00_board_check/) | Serial board, memory, BSP capability, and revision check |
-| [00_bsp_quickstart](examples/esp-idf/00_bsp_quickstart/) | V1/V2 display and touch quick start |
-| [01_AXP2101](examples/esp-idf/01_AXP2101/) | AXP2101 power management diagnostics |
-| [02_PCF85063](examples/esp-idf/02_PCF85063/) | PCF85063A RTC read/write example |
-| [03_esp-brookesia](examples/esp-idf/03_esp-brookesia/) | ESP-Brookesia phone UI |
-| [04_QMI8658](examples/esp-idf/04_QMI8658/) | QMI8658 acceleration and gyro readings |
-| [05_LVGL_WITH_RAM](examples/esp-idf/05_LVGL_WITH_RAM/) | LVGL music demo using internal RAM |
+| [00_board_check](examples/esp-idf/00_board_check/) | Read the chip revision, memory sizes and board capabilities over serial. |
+| [00_bsp_quickstart](examples/esp-idf/00_bsp_quickstart/) | Start the display and touch controller using ESP Board Manager. |
+| [01_AXP2101](examples/esp-idf/01_AXP2101/) | Configure the AXP2101 power rails and charging parameters with the bundled [XPowersLib](https://github.com/lewisxhe/XPowersLib) port. |
+| [02_PCF85063](examples/esp-idf/02_PCF85063/) | Check the onboard PCF85063A real-time clock and initialize invalid dates. |
+| [03_esp-brookesia](examples/esp-idf/03_esp-brookesia/) | Launch the ESP-Brookesia phone interface and install apps from the local registry. |
+| [04_QMI8658](examples/esp-idf/04_QMI8658/) | Read acceleration, angular velocity and temperature from the QMI8658 IMU. |
+| [05_LVGL_WITH_RAM](examples/esp-idf/05_LVGL_WITH_RAM/) | Run the LVGL music demo using internal RAM for display buffers. |
 
-Arduino provides 14 V1 sketches and 9 V2 sketches. Bundled libraries remain
-next to each set and their upstream library examples are excluded from product
-CI. See [examples/README.md](examples/README.md) for the complete index.
+### Arduino
 
-## 🛠️ Supported Toolchains
+Both revisions use the [bundled libraries](examples/arduino/libraries/). V2 touch sketches use the compatible `Arduino_CST816x` driver in periodic interrupt mode for the CST820.
 
-| Surface | Version | Firmware builds |
+| Sketch | V1 | V2 | Function |
+| --- | --- | --- | --- |
+| 01_HelloWorld | [V1](examples/arduino/examples/V1_01_HelloWorld/) | [V2](examples/arduino/examples/V2_01_HelloWorld/) | Draw text with Arduino GFX. |
+| 02_Drawing_board | [V1](examples/arduino/examples/V1_02_Drawing_board/) | [V2](examples/arduino/examples/V2_02_Drawing_board/) | Draw on the screen with a fingertip. |
+| 03_GFX_AsciiTable | [V1](examples/arduino/examples/V1_03_GFX_AsciiTable/) | [V2](examples/arduino/examples/V2_03_GFX_AsciiTable/) | Display a character table with hexadecimal row and column labels. |
+| 04_GFX_FT3168_Image | [V1](examples/arduino/examples/V1_04_GFX_FT3168_Image/) | [V2](examples/arduino/examples/V2_04_GFX_FT3168_Image/) | Cycle through four embedded RGB565 images by touch. |
+| 05_GFX_PCF85063_simpleTime | [V1](examples/arduino/examples/V1_05_GFX_PCF85063_simpleTime/) | [V2](examples/arduino/examples/V2_05_GFX_PCF85063_simpleTime/) | Display the PCF85063A date and time with Arduino GFX. |
+| 06_GFX_ESPWiFiAnalyzer | [V1](examples/arduino/examples/V1_06_GFX_ESPWiFiAnalyzer/) | — | Scan nearby 2.4 GHz Wi-Fi networks and graph signal strength by channel. |
+| 07_GFX_Clock | [V1](examples/arduino/examples/V1_07_GFX_Clock/) | — | Draw an analog clock with Arduino GFX. |
+| 08_LVGL_Animation | [V1](examples/arduino/examples/V1_08_LVGL_Animation/) | — | Show an interactive LVGL animation with the bundled `ui_a` library. |
+| 09_LVGL_change_background | [V1](examples/arduino/examples/V1_09_LVGL_change_background/) | [V2](examples/arduino/examples/V2_09_LVGL_change_background/) | Switch between light and dark LVGL screens with `ui_b`. |
+| 10_LVGL_PCF85063_simpleTime | [V1](examples/arduino/examples/V1_10_LVGL_PCF85063_simpleTime/) | — | Show the PCF85063A clock in an LVGL label. |
+| 11_LVGL_QMI8658_ui | [V1](examples/arduino/examples/V1_11_LVGL_QMI8658_ui/) | [V2](examples/arduino/examples/V2_11_LVGL_QMI8658_ui/) | Plot three-axis acceleration from the QMI8658 in LVGL. |
+| 13_LVGL_Widgets | [V1](examples/arduino/examples/V1_13_LVGL_Widgets/) | [V2](examples/arduino/examples/V2_13_LVGL_Widgets/) | Run the LVGL music player interface on the AMOLED display. |
+| 15_ES8311 | [V1](examples/arduino/examples/V1_15_ES8311/) | [V2](examples/arduino/examples/V2_15_ES8311/) | Play an embedded PCM clip through the ES8311, then loop microphone input back to the speaker. |
+| 16_LVGL_Sqprj | [V1](examples/arduino/examples/V1_16_LVGL_Sqprj/) | — | Display an LVGL dashboard with brightness control and network time. |
+
+## 🛠️ Development Environment
+
+| Framework | Version | Examples |
 | --- | --- | ---: |
-| ESP-IDF | <code>v5.5.5</code> | 7 |
-| ESP-IDF | <code>v6.0.2</code> | 7 |
-| Arduino-ESP32 V1 | <code>3.3.11</code> | 14 |
-| Arduino-ESP32 V2 | <code>3.3.11</code> | 9 |
+| ESP-IDF | `v6.1.1` | 7 |
+| Arduino-ESP32 | `3.3.11` | 23 (14 V1 and 9 V2) |
 
-The [Build Examples workflow](https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-1.8/actions/workflows/examples.yml)
-runs two discovery jobs and 37 firmware builds for a full <code>all</code> or
-tag matrix. ESP-IDF targets <code>esp32c6</code>; Arduino uses
-<code>esp32:esp32:esp32c6:FlashSize=16M,PartitionScheme=app3M_fat9M_16MB</code>.
-Every successful build uploads a flashable firmware package. See
-[Continuous Integration](docs/CI.md) for discovery and artifact details.
+For ESP-IDF, target `esp32c6`. In Arduino IDE, select **ESP32C6 Dev Module**, **16MB** flash and the **16M Flash (3MB APP/9.9MB FATFS)** partition scheme.
 
-## 🧩 BSP Dependency
+## 📚 Resources
 
-ESP-IDF projects resolve the published BSP from the ESP Component Registry:
-
-~~~yaml
-waveshare/esp32_c6_touch_amoled_1_8:
-  version: "^1.0.0"
-~~~
-
-CI covers ESP-IDF v5.5.5 and v6.0.2. The registry 1.x range is intended for
-non-breaking BSP updates; it does not claim byte equivalence with an archive or
-earlier Git commit.
-
-## 📦 Firmware Artifacts
-
-Each successful CI build is packaged as a flashable archive and uploaded to
-the [Build Examples workflow](https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-1.8/actions/workflows/examples.yml).
-Download and extract all artifacts from a completed run with:
-
-~~~bash
-python3 releases/download_artifacts.py --run-id RUN_ID --clean
-~~~
-
-Open the matching directory under <code>releases/downloads/run-RUN_ID/</code>,
-install esptool with <code>python -m pip install esptool</code>, and flash with:
-
-~~~bash
-./flash.sh /dev/ttyACM0
-~~~
-
-On Windows:
-
-~~~bat
-flash.bat COMx
-~~~
-
-Each package contains <code>manifest.json</code>, <code>flash_args.txt</code>,
-platform-specific flash helpers, and the required binaries under
-<code>bin/</code>. The checked-in image under [Firmware](Firmware/) is a
-separate factory/recovery asset, not a CI build output. See
-[Firmware Artifacts](docs/FIRMWARE.md).
-
-## 🗂️ Repository Layout
-
-| Path | Purpose |
-| --- | --- |
-| [examples/esp-idf/](examples/esp-idf/) | First-party ESP-IDF projects |
-| [examples/arduino/](examples/arduino/) | V1 Arduino sketches and bundled libraries |
-| [examples/arduino-v2/](examples/arduino-v2/) | V2 Arduino sketches and bundled libraries |
-| [Firmware/](Firmware/) | Factory flashing and recovery image |
-| [releases/](releases/) | Firmware packaging and artifact download tools |
-| [Schematic/](Schematic/) | Board schematics |
-| [config/](config/) | Shared ESP-IDF configuration notes and overlays |
-| [docs/](docs/) | Setup, examples, CI, structure, and firmware documentation |
-| [assets/](assets/) | Product images used by repository documentation |
-
-## 📚 Documentation
-
-- [Getting started](docs/GETTING_STARTED.md)
-- [Example index](examples/README.md)
-- [Continuous integration](docs/CI.md)
-- [Firmware artifacts](docs/FIRMWARE.md)
-- [Repository structure](docs/PROJECT_STRUCTURE.md)
-- [Release tools](releases/README.md)
+- [Schematics including Rev1.1](hardware/schematic/)
 - [Product page](https://www.waveshare.com/esp32-c6-touch-amoled-1.8.htm)
-- [Product documentation](https://docs.waveshare.com/ESP32-C6-Touch-AMOLED-1.8)
+- [Documentation](https://docs.waveshare.com/ESP32-C6-Touch-AMOLED-1.8/)
 
-## 🤝 Support and Contributions
+## 🤝 Support
 
-Use [GitHub Issues](https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-1.8/issues)
-for reproducible reports, and include the board revision, example path,
-framework version, reproduction steps, expected behavior, actual behavior,
-and relevant serial or build logs.
-
-- [Contributing Guide](CONTRIBUTING.md)
-- [Support](SUPPORT.md)
-- [Security Policy](SECURITY.md)
-- [Code of Conduct](CODE_OF_CONDUCT.md)
-- [Third-party Notices](THIRD_PARTY.md)
-- [Open an Issue](https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-1.8/issues/new/choose)
+- [Open an issue](https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-1.8/issues/new/choose) for an example problem. Include the board revision, example path, framework version, firmware source, connected peripherals and serial log from reset.
+- [Contact Waveshare support](https://service.waveshare.com/) for product, hardware or order questions.
 
 ## 📄 License
 
-Unless noted otherwise in a subdirectory, this repository is licensed under
-the Apache License 2.0. Third-party code keeps its own license and notices.
-See [LICENSE](LICENSE) and [Third-party Notices](THIRD_PARTY.md).
+[Apache License 2.0](LICENSE). See [third-party notices](docs/THIRD_PARTY.md) for other licenses.

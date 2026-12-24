@@ -3,7 +3,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include "bsp/esp-bsp.h"
+#include "esp_board_periph.h"
 #include "driver/i2c_master.h"
 #include "esp_err.h"
 #include "esp_log.h"
@@ -23,7 +23,7 @@ static const char *TAG = "qmi8658_example";
 static esp_err_t qmi8658_detect_address(i2c_master_bus_handle_t bus_handle, uint8_t *address)
 {
     const uint8_t candidates[] = {
-        BSP_IMU_I2C_ADDRESS,
+        QMI8658_ADDRESS_HIGH,
         QMI8658_ADDRESS_LOW,
     };
 
@@ -92,17 +92,18 @@ void app_main(void)
 {
     ESP_LOGI(TAG, "QMI8658 component version %s", QMI8658_LIBRARY_VERSION);
 
-    i2c_master_bus_handle_t bus_handle = bsp_i2c_get_handle();
-    if (bus_handle == NULL) {
-        ESP_LOGE(TAG, "BSP I2C initialization failed");
+    i2c_master_bus_handle_t bus_handle = NULL;
+    esp_err_t ret = esp_board_periph_ref_handle("i2c_master", (void **)&bus_handle);
+    if (ret != ESP_OK) {
+        ESP_LOGE(TAG, "I2C initialization failed: %s", esp_err_to_name(ret));
         return;
     }
 
     uint8_t imu_address = 0;
-    esp_err_t ret = qmi8658_detect_address(bus_handle, &imu_address);
+    ret = qmi8658_detect_address(bus_handle, &imu_address);
     if (ret != ESP_OK) {
         ESP_LOGE(TAG, "QMI8658 not found at 0x%02x or 0x%02x",
-                 BSP_IMU_I2C_ADDRESS, QMI8658_ADDRESS_LOW);
+                 QMI8658_ADDRESS_HIGH, QMI8658_ADDRESS_LOW);
         return;
     }
     ESP_LOGI(TAG, "Detected QMI8658 at 0x%02x", imu_address);

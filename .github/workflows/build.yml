@@ -1,0 +1,51 @@
+name: Build
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      examples:
+        description: all, an example directory name, or a repo-relative path
+        default: all
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  lightweight:
+    name: Product and documentation checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: waveshareteam/esp32-repo-template
+          ref: v1
+          path: build/ci-template
+          persist-credentials: false
+      - name: Check both hardware revisions and documentation rules
+        run: python3 -m unittest discover -s .github/checks
+      - name: Audit Markdown in the pull-request base scope
+        if: github.event_name == 'pull_request'
+        run: >-
+          python3 .github/checks/audit_markdown.py . --base "${{ github.event.pull_request.base.sha }}"
+          --strict --config build/ci-template/defaults/markdown-audit.json
+      - name: Audit the complete repository scope
+        if: github.event_name != 'pull_request'
+        run: >-
+          python3 .github/checks/audit_markdown.py . --all
+          --strict --config build/ci-template/defaults/markdown-audit.json
+
+  build:
+    needs: lightweight
+    uses: waveshareteam/esp32-repo-template/.github/workflows/build.yml@v1
+    with:
+      examples: ${{ inputs.examples || 'all' }}
+    permissions:
+      contents: write
+    secrets: inherit

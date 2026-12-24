@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: CC0-1.0
  */
 
-#include "bsp/esp-bsp.h"
+#include "example_display.h"
 #include "esp_brookesia.hpp"
 #include "boost/thread.hpp"
 #ifdef ESP_UTILS_LOG_TAG
@@ -18,26 +18,16 @@ using namespace esp_brookesia;
 using namespace esp_brookesia::gui;
 using namespace esp_brookesia::systems::phone;
 
-#define LVGL_PORT_INIT_CONFIG() \
-    {                               \
-        .task_priority = 4,       \
-        .task_stack = 10 * 1024,       \
-        .task_affinity = -1,      \
-        .task_max_sleep_ms = 500, \
-        .timer_period_ms = 5,     \
-    }
-
 constexpr bool EXAMPLE_SHOW_MEM_INFO = false;
 
 extern "C" void app_main(void)
 {
     ESP_UTILS_LOGI("Display ESP-Brookesia phone demo");
 
-    bsp_display_cfg_t cfg = {
-        .lvgl_port_cfg = LVGL_PORT_INIT_CONFIG(),
-    };
-    ESP_UTILS_CHECK_NULL_EXIT(bsp_display_start_with_config(&cfg), "Start display failed");
-    ESP_UTILS_CHECK_ERROR_EXIT(bsp_display_backlight_on(), "Turn on display backlight failed");
+    lvgl_port_cfg_t port = ESP_LVGL_PORT_INIT_CONFIG();
+    port.task_stack = 10 * 1024;
+    lv_display_t *display = nullptr;
+    ESP_UTILS_CHECK_ERROR_EXIT(example_display_start(&port, &display), "Start display failed");
 
     /* Configure GUI lock */
     LvLock::registerCallbacks([](int timeout_ms) {
@@ -46,11 +36,11 @@ extern "C" void app_main(void)
         } else if (timeout_ms == 0) {
             timeout_ms = 1;
         }
-        ESP_UTILS_CHECK_FALSE_RETURN(bsp_display_lock(timeout_ms), false, "Lock failed");
+        ESP_UTILS_CHECK_FALSE_RETURN(lvgl_port_lock(timeout_ms), false, "Lock failed");
 
         return true;
     }, []() {
-        bsp_display_unlock();
+        lvgl_port_unlock();
 
         return true;
     });
@@ -60,7 +50,7 @@ extern "C" void app_main(void)
     ESP_UTILS_CHECK_NULL_EXIT(phone, "Create phone failed");
 
     /* Try using a stylesheet that corresponds to the resolution */
-    if ((BSP_LCD_H_RES == 368) && (BSP_LCD_V_RES == 448)) {
+    if ((lv_display_get_horizontal_resolution(display) == 368) && (lv_display_get_vertical_resolution(display) == 448)) {
         Stylesheet *stylesheet = new (std::nothrow) Stylesheet(STYLESHEET_368_448_DARK);
         ESP_UTILS_CHECK_NULL_EXIT(stylesheet, "Create stylesheet failed");
 

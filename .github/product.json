@@ -1,0 +1,18 @@
+{
+  "$schema": "https://raw.githubusercontent.com/waveshareteam/esp32-repo-template/v1/schema/product.schema.json",
+  "product": "ESP32-C6-Touch-AMOLED-1.8",
+  "product_url": "https://www.waveshare.com/esp32-c6-touch-amoled-1.8.htm",
+  "tier": 0,
+  "target": "esp32c6",
+  "esp_idf": { "versions": ["v6.1.1"] },
+  "board_manager": { "board": "esp32_c6_touch_amoled_1_8" },
+  "overrides": {
+    "ci_routing": {
+      "esp_idf_shared_patterns": ["examples/esp-idf/common/**"]
+    }
+  },
+  "arduino": {
+    "core": "3.3.11",
+    "fqbn": "esp32:esp32:esp32c6:FlashSize=16M,PartitionScheme=app3M_fat9M_16MB"
+  }
+}
