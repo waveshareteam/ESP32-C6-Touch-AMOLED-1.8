@@ -34,7 +34,7 @@ Use this board to build touch interfaces and experiment with motion sensing and 
 | Power and clock | AXP2101 and PCF85063A |
 | Motion sensor | QMI8658 six-axis IMU |
 | Audio and storage | ES8311, microphone, speaker connector and SPI microSD |
-| Board support | Managed component `waveshare/esp32_c6_touch_amoled_1_8` |
+| Board support | Managed component `waveshare/waveshare_boards@0.4.1` |
 
 ## 📦 Quick Start
 
@@ -50,12 +50,16 @@ To restore the factory demo, download the file with `FactoryOnly` in its name fr
 
 ### ESP-IDF
 
-V1 and V2 share these projects. BSP display examples detect the touch controller and select the matching display driver automatically.
+V1 and V2 use the same [board definition](https://github.com/waveshareteam/waveshare_boards/blob/v0.4.1/docs/BOARDS.md). Select `esp32_c6_touch_amoled_1_8` in each project with `idf.py bmgr -b esp32_c6_touch_amoled_1_8`. The board package probes 0x15 (CO5300 and CST820) first, then 0x38 (SH8601 and FT5x06). Only the three graphical examples use LVGL 9.
+
+**microSD and display on SPI2.** For either display revision, the ESP-IDF examples support only GPIO0/1/2 for SCK/MOSI/MISO, GPIO5 for LCD CS and GPIO6 for SD CS. Slots wired to GPIO11/10/18 are incompatible. Check the slot wiring separately, since the touch address only identifies the screen and touch controller.
+
+The display examples start without a card by default. To use both devices, enable `EXAMPLE_MOUNT_SD` in **AMOLED example** with `idf.py menuconfig` after `idf.py set-target esp32c6`, then build and insert the card before powering up. The example mounts `fs_sdcard` at `/sdcard` before opening `display_lcd`. A mount failure stops startup without formatting the card.
 
 | Example | Function |
 | --- | --- |
-| [00_board_check](examples/esp-idf/00_board_check/) | Read the chip revision, memory sizes and BSP capabilities over USB serial. |
-| [00_bsp_quickstart](examples/esp-idf/00_bsp_quickstart/) | Start the display and touch controller through the managed BSP. |
+| [00_board_check](examples/esp-idf/00_board_check/) | Read the chip revision, memory sizes and board capabilities over serial. |
+| [00_bsp_quickstart](examples/esp-idf/00_bsp_quickstart/) | Start the display and touch controller using ESP Board Manager. |
 | [01_AXP2101](examples/esp-idf/01_AXP2101/) | Configure the AXP2101 power rails and charging parameters with the bundled [XPowersLib](https://github.com/lewisxhe/XPowersLib) port. |
 | [02_PCF85063](examples/esp-idf/02_PCF85063/) | Check the onboard PCF85063A real-time clock and initialize invalid dates. |
 | [03_esp-brookesia](examples/esp-idf/03_esp-brookesia/) | Launch the ESP-Brookesia phone interface and install apps from the local registry. |

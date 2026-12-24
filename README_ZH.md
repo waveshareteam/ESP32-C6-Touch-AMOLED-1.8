@@ -34,7 +34,7 @@
 | 电源与时钟 | AXP2101，PCF85063A |
 | 运动传感器 | QMI8658 六轴 IMU |
 | 音频与扩展存储 | ES8311、麦克风、扬声器接口、SPI microSD |
-| 板级支持 | 托管组件 `waveshare/esp32_c6_touch_amoled_1_8` |
+| 板级支持 | 托管组件 `waveshare/waveshare_boards@0.4.1` |
 
 ## 📦 快速开始
 
@@ -50,12 +50,16 @@
 
 ### ESP-IDF
 
-V1 和 V2 共用以下工程。使用 BSP 的显示示例会自动识别触摸芯片并选择对应的屏幕驱动。
+V1 和 V2 使用[同一个板卡定义](https://github.com/waveshareteam/waveshare_boards/blob/v0.4.1/docs/BOARDS_ZH.md)。进入各工程后运行 `idf.py bmgr -b esp32_c6_touch_amoled_1_8` 选板。板包先探测 0x15（CO5300 和 CST820），再按需探测 0x38（SH8601 和 FT5x06）。只有三个图形示例使用 LVGL 9。
+
+**microSD 与屏幕共用 SPI2。** 两版屏幕对应的 ESP-IDF 示例都只支持 GPIO0/1/2（依次为 SCK、MOSI、MISO），LCD 片选为 GPIO5，SD 片选为 GPIO6。旧卡槽接线 GPIO11/10/18 不兼容。触摸地址只能识别显示和触摸芯片，使用卡槽前请单独核对接线。
+
+显示示例默认无卡启动。如需同时使用卡和屏幕，请在 `idf.py set-target esp32c6` 后运行 `idf.py menuconfig`，在 **AMOLED example** 中启用 `EXAMPLE_MOUNT_SD`，重新构建，并在上电前插卡。程序先将 `fs_sdcard` 挂载到 `/sdcard`，再初始化 `display_lcd`。挂载失败时停止启动，不会自动格式化。
 
 | 示例 | 功能 |
 | --- | --- |
-| [00_board_check](examples/esp-idf/00_board_check/README_ZH.md) | 通过串口读取芯片版本、存储容量和板级支持包（BSP）的功能信息。 |
-| [00_bsp_quickstart](examples/esp-idf/00_bsp_quickstart/README_ZH.md) | 通过托管 BSP 启动显示屏和触摸芯片。 |
+| [00_board_check](examples/esp-idf/00_board_check/README_ZH.md) | 通过串口查看芯片版本、存储容量和开发板支持的外设。 |
+| [00_bsp_quickstart](examples/esp-idf/00_bsp_quickstart/README_ZH.md) | 通过 ESP Board Manager 启动显示屏和触摸芯片。 |
 | [01_AXP2101](examples/esp-idf/01_AXP2101/README_ZH.md) | 使用工程内的 [XPowersLib](https://github.com/lewisxhe/XPowersLib) 移植版设置 AXP2101 各路电源和充电参数。 |
 | [02_PCF85063](examples/esp-idf/02_PCF85063/README_ZH.md) | 检查板载 PCF85063A 实时时钟，在日期时间无效时初始化。 |
 | [03_esp-brookesia](examples/esp-idf/03_esp-brookesia/README_ZH.md) | 启动 ESP-Brookesia 手机界面并安装本地注册的应用。 |

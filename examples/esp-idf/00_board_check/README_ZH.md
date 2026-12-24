@@ -4,7 +4,7 @@
 
 ## 功能
 
-通过串口读取芯片版本、存储容量和板级支持包（BSP）的功能信息。
+通过串口查看芯片版本、存储容量和开发板支持的外设。
 
 ## 硬件需求
 
@@ -15,7 +15,10 @@ ESP32-C6-Touch-AMOLED-1.8 V1 / V2 开发板和 USB 数据线。
 激活 ESP-IDF v6.1.1 环境，在本示例目录中运行以下命令。
 
 ```bash
-idf.py set-target esp32c6 build flash monitor
+python -m pip install --upgrade esp-bmgr-assist
+idf.py bmgr -b esp32_c6_touch_amoled_1_8
+idf.py set-target esp32c6
+idf.py build flash monitor
 ```
 
 ## 预期现象

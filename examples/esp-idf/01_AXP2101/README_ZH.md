@@ -15,7 +15,10 @@ ESP32-C6-Touch-AMOLED-1.8 V1 / V2 开发板和 USB 数据线。 运行前请断�
 激活 ESP-IDF v6.1.1 环境，在本示例目录中运行以下命令。
 
 ```bash
-idf.py set-target esp32c6 build flash monitor
+python -m pip install --upgrade esp-bmgr-assist
+idf.py bmgr -b esp32_c6_touch_amoled_1_8
+idf.py set-target esp32c6
+idf.py build flash monitor
 ```
 
 ## 预期现象

@@ -8,14 +8,17 @@ Launch the ESP-Brookesia phone interface and install apps from the local registr
 
 ## Hardware Required
 
-ESP32-C6-Touch-AMOLED-1.8 V1 / V2 board and a USB data cable.
+ESP32-C6-Touch-AMOLED-1.8 V1 / V2 board and a USB data cable. For optional microSD, check the [shared SPI2 wiring and startup order](../../../README.md#esp-idf) before power-on.
 
 ## How to Run
 
-Activate ESP-IDF v6.1.1 and run the following command in this example directory.
+Activate ESP-IDF v6.1.1 and run these commands in this example directory.
 
 ```bash
-idf.py set-target esp32c6 build flash monitor
+python -m pip install --upgrade esp-bmgr-assist
+idf.py bmgr -b esp32_c6_touch_amoled_1_8
+idf.py set-target esp32c6
+idf.py build flash monitor
 ```
 
 ## Expected Result

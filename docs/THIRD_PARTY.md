@@ -6,9 +6,10 @@ This repository includes source examples, firmware assets, managed component ref
 
 ## Managed ESP-IDF Components
 
-Most ESP-IDF examples use components resolved by the ESP-IDF Component Manager, including:
+All ESP-IDF examples use ESP Board Manager. The component manifests select the following board package and device or UI dependencies as needed.
 
-- `waveshare/esp32_c6_touch_amoled_1_8`
+- `waveshare/waveshare_boards` 0.4.1 with `espressif/esp_board_manager`
+- `lvgl/lvgl` 9 and `espressif/esp_lvgl_port` for graphical examples
 - `waveshare/pcf85063a`
 - `waveshare/qmi8658`
 
