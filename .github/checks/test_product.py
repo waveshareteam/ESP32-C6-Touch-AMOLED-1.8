@@ -5,6 +5,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -34,6 +35,24 @@ class ProductTests(unittest.TestCase):
             self.assertEqual(count, sum(name.startswith(revision + "_") for name in names))
         for item in sketches:
             self.assertEqual(item["ino"], item["name"] + ".ino")
+
+    def test_board_selection_and_shared_display_routing(self):
+        projects = matrix("esp-idf")
+        self.assertEqual({"esp32_c6_touch_amoled_1_8"}, {item.get("board") for item in projects})
+        for item in projects:
+            manifest = ROOT / item["path"] / "main/idf_component.yml"
+            self.assertIn('waveshare/waveshare_boards: "0.4.1"', manifest.read_text(encoding="utf-8"))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            changes = Path(tmp) / "changed.txt"
+            changes.write_text("examples/esp-idf/common/example_display.c\n", encoding="utf-8")
+            result = subprocess.check_output([
+                sys.executable, str(TEMPLATE / "ci/classify_changes.py"),
+                "--repo", str(ROOT), "--changed-files-from", str(changes),
+            ], text=True)
+        route = json.loads(result)
+        self.assertEqual("all", route["esp_idf"]["mode"])
+        self.assertEqual("none", route["arduino"]["mode"])
 
     def test_relative_component_override_paths_exist(self) -> None:
         """Every relative Component Manager override stays within this checkout."""
