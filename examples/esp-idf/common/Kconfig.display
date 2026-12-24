@@ -1,0 +1,19 @@
+menu "AMOLED example"
+
+    config EXAMPLE_MOUNT_SD
+        bool "Mount microSD before starting the display"
+        default n
+        help
+            Only for slots sharing SPI2 with the LCD (SCK/MOSI/MISO on GPIO0/1/2,
+            SD CS on GPIO6). Insert the card before power-on. Startup stops on
+            mount failure without formatting the card. Leave disabled without
+            a card or on boards wired to GPIO11/10/18.
+
+    config EXAMPLE_LVGL_BUFFER_LINES
+        int "LVGL draw buffer height in lines"
+        range 2 448
+        default 40
+        help
+            A single RGB565 buffer is allocated in internal RAM.
+
+endmenu

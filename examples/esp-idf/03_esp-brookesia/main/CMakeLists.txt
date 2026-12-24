@@ -1,6 +1,6 @@
 idf_component_register(
-    SRCS "main.cpp"
-    INCLUDE_DIRS "."
+    SRCS "main.cpp" "../../common/example_display.c"
+    INCLUDE_DIRS "." "../../common"
     REQUIRES brookesia_core)
 
 target_compile_options(${COMPONENT_LIB} PUBLIC -Wno-missing-field-initializers)

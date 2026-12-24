@@ -1,5 +1,5 @@
-#include "bsp/esp-bsp.h"
-#include "esp_idf_version.h"
+#include "example_display.h"
+#include "panel_variant.h"
 #include "esp_log.h"
 #include "lvgl.h"
 
@@ -14,29 +14,19 @@ static void touch_event_cb(lv_event_t *event)
 
 void app_main(void)
 {
-#if ESP_IDF_VERSION < ESP_IDF_VERSION_VAL(6, 0, 0)
-    esp_log_level_t i2c_log_level = esp_log_level_get("i2c.master");
-    esp_log_level_set("i2c.master", ESP_LOG_NONE);
-#endif
-    const bsp_board_variant_t variant = bsp_board_detect();
-#if ESP_IDF_VERSION < ESP_IDF_VERSION_VAL(6, 0, 0)
-    esp_log_level_set("i2c.master", i2c_log_level);
-#endif
-    ESP_LOGI(TAG, "Starting %s", bsp_board_variant_to_name(variant));
-
-    lv_display_t *display = bsp_display_start();
-    if (display == NULL) {
+    lv_display_t *display = NULL;
+    if (example_display_start(NULL, &display) != ESP_OK) {
         ESP_LOGE(TAG, "Display initialization failed");
         return;
     }
-    ESP_ERROR_CHECK(bsp_display_backlight_on());
+    ESP_LOGI(TAG, "Starting LVGL on %s", panel_variant_name());
 
-    if (!bsp_display_lock(0)) {
+    if (!lvgl_port_lock(0)) {
         ESP_LOGE(TAG, "Failed to lock LVGL");
         return;
     }
 
-    lv_obj_t *screen = lv_screen_active();
+    lv_obj_t *screen = lv_display_get_screen_active(display);
     lv_obj_set_style_bg_color(screen, lv_color_hex(0x101418), LV_PART_MAIN);
 
     lv_obj_t *title = lv_label_create(screen);
@@ -46,13 +36,15 @@ void app_main(void)
     lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 54);
 
     lv_obj_t *variant_label = lv_label_create(screen);
-    lv_label_set_text_fmt(variant_label, "%s\n368 x 448", bsp_board_variant_to_name(variant));
+    lv_label_set_text_fmt(variant_label, "%s\n%d x %d", panel_variant_name(),
+                          (int)lv_display_get_horizontal_resolution(display),
+                          (int)lv_display_get_vertical_resolution(display));
     lv_obj_set_style_text_align(variant_label, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN);
     lv_obj_set_style_text_color(variant_label, lv_color_hex(0x8FD3C7), LV_PART_MAIN);
     lv_obj_align(variant_label, LV_ALIGN_CENTER, 0, -42);
 
     lv_obj_t *status = lv_label_create(screen);
-    lv_label_set_text(status, bsp_display_get_input_dev() != NULL ? "Touch is ready" : "Touch is unavailable");
+    lv_label_set_text(status, "Touch is ready");
     lv_obj_set_style_text_color(status, lv_color_hex(0xD8DEE1), LV_PART_MAIN);
     lv_obj_align(status, LV_ALIGN_CENTER, 0, 42);
 
@@ -65,6 +57,6 @@ void app_main(void)
     lv_label_set_text(button_label, "Touch");
     lv_obj_center(button_label);
 
-    bsp_display_unlock();
-    ESP_LOGI(TAG, "BSP quick start is ready");
+    lvgl_port_unlock();
+    ESP_LOGI(TAG, "Display and touch are ready");
 }
