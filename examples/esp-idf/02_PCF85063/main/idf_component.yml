@@ -1,7 +1,5 @@
 version: "1.0.0"
-
 dependencies:
-  idf: ">=5.5"
-  waveshare/pcf85063a:
-    version: "^2.0.0"
-    public: true
+  idf: ">=6.1.1"
+  waveshare/waveshare_boards: "0.4.1"
+  waveshare/pcf85063a: "^2.0.0"

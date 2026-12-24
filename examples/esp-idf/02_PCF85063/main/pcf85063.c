@@ -2,15 +2,13 @@
 #include <stdint.h>
 
 #include "driver/i2c_master.h"
+#include "esp_board_periph.h"
 #include "esp_err.h"
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "pcf85063a.h"
 
-#define BOARD_I2C_PORT I2C_NUM_0
-#define BOARD_I2C_SCL_IO 7
-#define BOARD_I2C_SDA_IO 8
 #define RTC_READ_PERIOD_MS 1000
 #define RTC_PROBE_TIMEOUT_MS 100
 #define RTC_SET_SAMPLE_TIME_WHEN_UNSET 1
@@ -26,26 +24,6 @@ static const pcf85063a_datetime_t s_sample_time = {
     .min = 0,
     .sec = 0,
 };
-
-static esp_err_t board_i2c_init(i2c_master_bus_handle_t *bus_handle)
-{
-    if (bus_handle == NULL) {
-        return ESP_ERR_INVALID_ARG;
-    }
-
-    const i2c_master_bus_config_t bus_config = {
-        .i2c_port = BOARD_I2C_PORT,
-        .sda_io_num = BOARD_I2C_SDA_IO,
-        .scl_io_num = BOARD_I2C_SCL_IO,
-        .clk_source = I2C_CLK_SRC_DEFAULT,
-        .glitch_ignore_cnt = 7,
-        .flags = {
-            .enable_internal_pullup = true,
-        },
-    };
-
-    return i2c_new_master_bus(&bus_config, bus_handle);
-}
 
 static bool rtc_datetime_is_reasonable(const pcf85063a_datetime_t *time)
 {
@@ -106,7 +84,7 @@ void app_main(void)
     ESP_LOGI(TAG, "PCF85063A component version %s", PCF85063A_LIBRARY_VERSION);
 
     i2c_master_bus_handle_t bus_handle = NULL;
-    esp_err_t ret = board_i2c_init(&bus_handle);
+    esp_err_t ret = esp_board_periph_ref_handle("i2c_master", (void **)&bus_handle);
     if (ret != ESP_OK) {
         ESP_LOGE(TAG, "I2C bus init failed: %s", esp_err_to_name(ret));
         return;
